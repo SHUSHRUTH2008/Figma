@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Register: {{ event.title }}{% endblock %}
+{% block content %}
+{% macro field(name, label, hint='') %}
+<div class="field {% if errors.get(name) %}bad{% endif %}">
+  <label for="{{ name }}">{{ label }}</label>
+  {{ caller() }}
+  {% if hint and not errors.get(name) %}<div class="hint">{{ hint }}</div>{% endif %}
+  {% if errors.get(name) %}<div class="err" id="{{ name }}-err">{{ errors[name] }}</div>{% endif %}
+</div>
+{% endmacro %}
+<section>
+  <div class="wrap">
+    <p><a href="{{ url_for('event_detail', event_id=event.id) }}">Back to event</a></p>
+    <h1 style="font-size:2.3rem">Register for {{ event.title }}</h1>
+    <p>{{ event.event_date|fdate }}, {{ event.start_time|ftime }}, {{ event.venue }}. {{ seats_left }} seats left.{% if event.fee %} Fee: Rs. {{ event.fee }}, paid at the venue desk.{% endif %}</p>
+    <form class="form-card" id="register-form" method="post" novalidate>
+      {% call field('name','Full name') %}<input id="name" name="name" value="{{ values.get('name','') }}" autocomplete="name" required>{% endcall %}
+      <div class="two">
+        {% call field('reg_no','Register number','Letters and digits, no spaces') %}<input id="reg_no" name="reg_no" value="{{ values.get('reg_no','') }}" required>{% endcall %}
+        {% call field('phone','Mobile number') %}<input id="phone" name="phone" inputmode="numeric" value="{{ values.get('phone','') }}" autocomplete="tel" required>{% endcall %}
+      </div>
+      {% call field('email','Email address','Your ticket ID is shown on screen after you register') %}<input id="email" name="email" type="email" value="{{ values.get('email','') }}" autocomplete="email" required>{% endcall %}
+      <div class="two">
+        {% call field('department','Department') %}
+          <select id="department" name="department" required>
+            <option value="">Choose department</option>
+            {% for d in departments %}<option {% if values.get('department')==d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+          </select>{% endcall %}
+        {% call field('year','Year of study') %}
+          <select id="year" name="year" required>
+            <option value="">Choose year</option>
+            {% for y in years %}<option {% if values.get('year')==y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+          </select>{% endcall %}
+      </div>
+      {% if event.team_max > 1 %}
+      <div class="two">
+        {% call field('team_size','Team size','1 for individual entry, up to ' ~ event.team_max) %}<input id="team_size" name="team_size" type="number" min="1" max="{{ event.team_max }}" value="{{ values.get('team_size',1) }}">{% endcall %}
+        <div id="team-name-field">{% call field('team_name','Team name') %}<input id="team_name" name="team_name" value="{{ values.get('team_name','') }}">{% endcall %}</div>
+      </div>
+      {% endif %}
+      <button class="btn gold" type="submit">Register and get ticket</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

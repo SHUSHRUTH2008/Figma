@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_card.html" import event_card %}
+{% block title %}All events{% endblock %}
+{% block content %}
+<section>
+  <div class="wrap">
+    <h1 style="font-size:2.4rem">Upcoming events</h1>
+    <form method="get" class="section-head" role="search">
+      <div class="cats">
+        <a class="chip {% if not category %}on{% endif %}" href="{{ url_for('events') }}">All</a>
+        {% for c in CATEGORIES %}<a class="chip {% if c == category %}on{% endif %}" href="{{ url_for('events', category=c) }}">{{ c }}</a>{% endfor %}
+      </div>
+      <div style="display:flex;gap:8px">
+        {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+        <input type="search" name="q" value="{{ q }}" placeholder="Search events" aria-label="Search events" style="width:220px">
+        <button class="btn" type="submit">Search</button>
+      </div>
+    </form>
+    {% if events %}
+    <div class="grid">{% for e in events %}{{ event_card(e) }}{% endfor %}</div>
+    {% else %}
+    <div class="empty"><h3>No events match</h3><p style="margin-inline:auto">Try another category or clear the search.</p><a class="btn" href="{{ url_for('events') }}">Show all events</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

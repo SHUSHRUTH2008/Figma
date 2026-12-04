@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Find my ticket{% endblock %}
+{% block content %}
+<section><div class="wrap">
+  <h1 style="font-size:2.3rem">Find my ticket</h1>
+  <form class="form-card" method="post">
+    <div class="field"><label for="code">Ticket ID</label><input id="code" name="code" placeholder="SEC-01-12345" required><div class="hint">You can find it on your confirmation page.</div></div>
+    <button class="btn" type="submit">Show ticket</button>
+  </form>
+</div></section>
+{% endblock %}

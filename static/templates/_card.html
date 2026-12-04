@@ -1,0 +1,14 @@
+{% macro event_card(e) %}
+{% set left = e.capacity - e.taken %}
+<article class="card">
+  <img src="{{ url_for('static', filename='images/cover-' ~ e.category|lower ~ '.svg') }}" alt="">
+  <div class="card-body">
+    <span class="tag {% if left <= 0 %}full{% elif left <= 10 %}few{% endif %}">
+      {% if left <= 0 %}Full{% elif left <= 10 %}{{ left }} seats left{% else %}{{ e.category }}{% endif %}
+    </span>
+    <h3>{{ e.title }}</h3>
+    <p class="meta">{{ e.event_date|fdate }}, {{ e.start_time|ftime }}<br>{{ e.venue }}</p>
+    <a class="btn ghost small" href="{{ url_for('event_detail', event_id=e.id) }}">View details</a>
+  </div>
+</article>
+{% endmacro %}

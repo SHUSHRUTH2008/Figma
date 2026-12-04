@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Events{% endblock %} | Saveetha Engineering College</title>
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/college-logo.jpg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='images/college-logo.jpg') }}" alt="Saveetha Engineering College logo">
+        <span>Saveetha Events<small>Saveetha Engineering College, Chennai</small></span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="{{ url_for('events') }}" {% if request.endpoint in ('events','event_detail','register') %}aria-current="page"{% endif %}>Events</a></li>
+          <li><a href="{{ url_for('my_ticket') }}" {% if request.endpoint in ('my_ticket','ticket') %}aria-current="page"{% endif %}>Find my ticket</a></li>
+          <li><a href="{{ url_for('admin') }}">Organizers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}<div class="wrap">{% for cat, m in msgs %}<div class="flash {{ cat }}" role="status">{{ m }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">Saveetha Engineering College event registration, {{ year_now }}. Sample events shown for demonstration.</div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

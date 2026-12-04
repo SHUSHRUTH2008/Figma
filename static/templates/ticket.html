@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{ t.ticket_code }}{% endblock %}
+{% block content %}
+<div class="wrap ticket-page">
+  <h1 style="font-size:2rem" class="no-print">You are registered</h1>
+  <p class="no-print">Save the ticket ID below or print this page. Show it at the venue desk.</p>
+  <div class="ticket big">
+    <div class="ticket-main">
+      <span class="tag">{{ t.category }}</span>
+      <h2>{{ t.title }}</h2>
+      <p class="meta">{{ t.event_date|fdate }}, {{ t.start_time|ftime }}<br>{{ t.venue }}</p>
+      <p style="margin:14px 0 4px"><b>{{ t.name }}</b><br><span class="meta">{{ t.reg_no }}, {{ t.year }}, {{ t.department }}</span></p>
+      {% if t.team_size > 1 %}<p class="meta">Team {{ t.team_name }} ({{ t.team_size }} members)</p>{% endif %}
+      <span class="code">{{ t.ticket_code }}</span>
+      {% if t.fee %}<p class="meta" style="margin-top:10px">Pay Rs. {{ t.fee }} at the venue desk.</p>{% endif %}
+    </div>
+    <div class="ticket-stub">
+      <div class="qr" aria-hidden="true">{% for b in pattern %}<i class="{{ '' if b else 'o' }}"></i>{% endfor %}</div>
+      <span class="stub-mon">Admit {{ t.team_size }}</span>
+    </div>
+  </div>
+  <p class="no-print" style="margin-top:24px"><button class="btn" onclick="window.print()">Print ticket</button>
+  <a class="btn ghost" href="{{ url_for('events') }}">Browse more events</a></p>
+</div>
+{% endblock %}

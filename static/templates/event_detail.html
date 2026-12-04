@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+{% set left = event.capacity - event.taken %}
+<section>
+  <div class="wrap detail">
+    <div>
+      <img src="{{ url_for('static', filename='images/cover-' ~ event.category|lower ~ '.svg') }}" alt="">
+      <span class="tag" style="margin-top:20px">{{ event.category }}</span>
+      <h1 style="font-size:2.4rem">{{ event.title }}</h1>
+      <p>{{ event.description }}</p>
+      <p>Organized by {{ event.organizer }}.</p>
+    </div>
+    <aside class="facts" aria-label="Event facts">
+      <dl>
+        <dt>Date</dt><dd>{{ event.event_date|fdate }}</dd>
+        <dt>Time</dt><dd>{{ event.start_time|ftime }}</dd>
+        <dt>Venue</dt><dd>{{ event.venue }}</dd>
+        <dt>Fee</dt><dd>{% if event.fee %}Rs. {{ event.fee }}{% else %}Free{% endif %}</dd>
+        <dt>Participation</dt><dd>{% if event.team_max > 1 %}Individual or team of up to {{ event.team_max }}{% else %}Individual{% endif %}</dd>
+        <dt>Seats</dt>
+        <dd>{{ left if left > 0 else 0 }} of {{ event.capacity }} left
+          <div class="meter" role="img" aria-label="{{ event.taken }} of {{ event.capacity }} seats taken"><span style="width:{{ (event.taken / event.capacity * 100)|round|int }}%"></span></div>
+        </dd>
+      </dl>
+      {% if left > 0 %}
+        <a class="btn gold" href="{{ url_for('register', event_id=event.id) }}">Register for this event</a>
+      {% else %}
+        <button class="btn" disabled>Event is full</button>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}
